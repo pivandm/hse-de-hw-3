@@ -1,0 +1,68 @@
+ Image hse-de-hw3-superset:6.0.0 Building
+ Image hse-de-hw3-superset:6.0.0 Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.04kB done
+#1 DONE 0.0s
+
+#2 [superset-init internal] load build definition from Dockerfile
+#2 transferring dockerfile: 160B done
+#2 DONE 0.0s
+
+#3 [superset internal] load metadata for docker.io/apache/superset:6.0.0
+#3 DONE 0.7s
+
+#4 [superset-init internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [superset 1/2] FROM docker.io/apache/superset:6.0.0@sha256:6f6c9982bd64d81797bd4f33834f2ce4a4653c8ac8322f1e5f9df9b0332d092a
+#5 DONE 0.0s
+
+#6 [superset 2/2] RUN . /app/.venv/bin/activate && uv pip install psycopg2-binary==2.9.10
+#6 CACHED
+
+#7 [superset-init] exporting to image
+#7 exporting layers done
+#7 writing image sha256:7a24cb34d41700f2199f3cab05b40fd5383824b89378b102bcedd0ed65be9d61 done
+#7 naming to docker.io/library/hse-de-hw3-superset:6.0.0 done
+#7 DONE 0.0s
+
+#8 [superset] exporting to image
+#8 exporting layers done
+#8 writing image sha256:d2f3ac28395fbe2c6c30388af59d17278f20cc1447ab526f087afe18d34fa14f done
+#8 naming to docker.io/library/hse-de-hw3-superset:6.0.0 done
+#8 DONE 0.0s
+
+#9 [superset-init] resolving provenance for metadata file
+#9 DONE 0.0s
+
+#10 [superset] resolving provenance for metadata file
+#10 DONE 0.0s
+ Image hse-de-hw3-superset:6.0.0 Built
+ Image hse-de-hw3-superset:6.0.0 Built
+ Volume hse-de-hw3_postgres_data Creating
+ Network hse-de-hw3_default Creating
+ Volume hse-de-hw3_postgres_data Created
+ Network hse-de-hw3_default Created
+ Container hse-de-hw3-postgres-1 Creating
+ Container hse-de-hw3-postgres-1 Created
+ Container hse-de-hw3-superset-init-1 Creating
+ Container hse-de-hw3-superset-init-1 Created
+ Container hse-de-hw3-superset-1 Creating
+ Container hse-de-hw3-superset-1 Created
+ Container hse-de-hw3-postgres-1 Starting
+ Container hse-de-hw3-postgres-1 Started
+ Container hse-de-hw3-postgres-1 Waiting
+ Container hse-de-hw3-postgres-1 Healthy
+ Container hse-de-hw3-superset-init-1 Starting
+ Container hse-de-hw3-superset-init-1 Started
+ Container hse-de-hw3-superset-init-1 Waiting
+ Container hse-de-hw3-superset-init-1 Exited
+ Container hse-de-hw3-superset-1 Starting
+ Container hse-de-hw3-superset-1 Started
+ Container hse-de-hw3-postgres-1 Waiting
+ Container hse-de-hw3-superset-init-1 Waiting
+ Container hse-de-hw3-superset-1 Waiting
+ Container hse-de-hw3-superset-init-1 Exited
+ Container hse-de-hw3-postgres-1 Healthy
+ Container hse-de-hw3-superset-1 Healthy

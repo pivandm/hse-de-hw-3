@@ -1,0 +1,47 @@
+ Container hse-de-hw3-postgres-1 Running
+ Container hse-de-hw3-postgres-1 Waiting
+ Container hse-de-hw3-postgres-1 Healthy
+ Container hse-de-hw3-tools-run-c18af0967a50 Creating
+ Container hse-de-hw3-tools-run-c18af0967a50 Created
+batch_id=batch_001, input=100, inserted=100, sha256=c31ff3c64a22d5d866dd7a7937f22ce657511e20d11abcb873c96327f51bea28
+ Container hse-de-hw3-postgres-1 Running
+ Container hse-de-hw3-postgres-1 Waiting
+ Container hse-de-hw3-postgres-1 Healthy
+ Container hse-de-hw3-tools-run-4e24a0ef4d59 Creating
+ Container hse-de-hw3-tools-run-4e24a0ef4d59 Created
+22:30:01  Running with dbt=1.9.8
+22:30:01  Registered adapter: postgres=1.9.1
+22:30:02  Found 3 models, 9 data tests, 2 sources, 435 macros
+22:30:02
+22:30:02  Concurrency: 2 threads (target='dev')
+22:30:02
+22:30:02  1 of 12 START sql view model ods.posts_current ................................. [RUN]
+22:30:02  1 of 12 OK created sql view model ods.posts_current ............................ [CREATE VIEW in 0.04s]
+22:30:02  2 of 12 START sql view model dm.post_details ................................... [RUN]
+22:30:02  2 of 12 OK created sql view model dm.post_details .............................. [CREATE VIEW in 0.01s]
+22:30:02  3 of 12 START test not_null_post_details_post_id ............................... [RUN]
+22:30:02  4 of 12 START test not_null_post_details_user_id ............................... [RUN]
+22:30:02  3 of 12 PASS not_null_post_details_post_id ..................................... [PASS in 0.02s]
+22:30:02  4 of 12 PASS not_null_post_details_user_id ..................................... [PASS in 0.02s]
+22:30:02  5 of 12 START test not_null_post_details_word_count ............................ [RUN]
+22:30:02  6 of 12 START test unique_post_details_post_id ................................. [RUN]
+22:30:02  6 of 12 PASS unique_post_details_post_id ....................................... [PASS in 0.01s]
+22:30:02  5 of 12 PASS not_null_post_details_word_count .................................. [PASS in 0.02s]
+22:30:02  7 of 12 START sql incremental model dm.user_post_stats ......................... [RUN]
+22:30:02  7 of 12 OK created sql incremental model dm.user_post_stats .................... [SELECT 10 in 0.03s]
+22:30:02  8 of 12 START test not_null_user_post_stats_post_count ......................... [RUN]
+22:30:02  9 of 12 START test not_null_user_post_stats_total_words ........................ [RUN]
+22:30:02  8 of 12 PASS not_null_user_post_stats_post_count ............................... [PASS in 0.01s]
+22:30:02  9 of 12 PASS not_null_user_post_stats_total_words .............................. [PASS in 0.01s]
+22:30:02  10 of 12 START test not_null_user_post_stats_user_id ........................... [RUN]
+22:30:02  11 of 12 START test reconcile_user_stats ....................................... [RUN]
+22:30:02  10 of 12 PASS not_null_user_post_stats_user_id ................................. [PASS in 0.01s]
+22:30:02  12 of 12 START test unique_user_post_stats_user_id ............................. [RUN]
+22:30:02  11 of 12 PASS reconcile_user_stats ............................................. [PASS in 0.02s]
+22:30:02  12 of 12 PASS unique_user_post_stats_user_id ................................... [PASS in 0.01s]
+22:30:02
+22:30:02  Finished running 1 incremental model, 9 data tests, 2 view models in 0 hours 0 minutes and 0.23 seconds (0.23s).
+22:30:02
+22:30:02  Completed successfully
+22:30:02
+22:30:02  Done. PASS=12 WARN=0 ERROR=0 SKIP=0 TOTAL=12

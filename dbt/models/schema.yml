@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: post_details
+    description: Одна строка на пост текущего среза.
+    columns:
+      - name: post_id
+        data_tests: [unique, not_null]
+      - name: user_id
+        data_tests: [not_null]
+      - name: word_count
+        data_tests: [not_null]
+  - name: user_post_stats
+    description: Одна строка на автора, суммы для корректного расчёта средних в BI.
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
+      - name: post_count
+        data_tests: [not_null]
+      - name: total_words
+        data_tests: [not_null]

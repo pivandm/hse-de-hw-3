@@ -1,0 +1,86 @@
+name: hse-de-hw3
+
+x-superset: &superset
+  build: ./superset
+  image: hse-de-hw3-superset:6.0.0
+  environment: &superset-env
+    SUPERSET_CONFIG_PATH: /app/pythonpath/superset_config.py
+    SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY}
+    SUPERSET_ADMIN_USERNAME: ${SUPERSET_ADMIN_USERNAME}
+    SUPERSET_ADMIN_EMAIL: ${SUPERSET_ADMIN_EMAIL}
+    SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD}
+    POSTGRES_DB: ${POSTGRES_DB}
+    POSTGRES_USER: ${POSTGRES_USER}
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    BI_READER_PASSWORD: ${BI_READER_PASSWORD}
+  volumes:
+    - ./superset:/app/pythonpath:ro
+    - ./scripts:/app/scripts:ro
+
+services:
+  postgres:
+    image: postgres:15.13
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-15434}:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  superset-init:
+    <<: *superset
+    command: [python, /app/pythonpath/init_superset.py]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  superset:
+    <<: *superset
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${SUPERSET_PORT:-13001}:8088"
+    depends_on:
+      superset-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8088/health', timeout=5)"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 30s
+
+  tools:
+    build: .
+    image: hse-de-hw3-marts:1.9.8
+    profiles: [tools]
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./dbt:/app/dbt
+      - ./scripts:/app/scripts:ro
+      - ./sample_data:/app/sample_data:ro
+      - ./sql:/app/sql:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24

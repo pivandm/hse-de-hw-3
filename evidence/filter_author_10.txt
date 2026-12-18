@@ -1,0 +1,41 @@
+Dashboards
+Charts
+Datasets
+SQL
+Settings
+Filters
+Автор
+10
+Apply filters
+Clear all
+ДЗ3 — активность авторов
+Published
+Not available
+19 seconds ago
+Edit dashboard
+Всего постов
+1
+10
+Средняя длина поста
+1
+21.70
+Посты по авторам
+1
+Средняя длина по авторам
+1
+Детализация по авторам
+1
+Select page size
+Show
+10
+ entries per page
+user_id
+
+post_count
+
+total_words
+
+total_title_chars
+
+latest_batch_id
+10	10	217	338	batch_002

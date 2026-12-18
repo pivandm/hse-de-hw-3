@@ -1,0 +1,285 @@
+[
+  {
+    "status": 200,
+    "result": [
+      {
+        "cache_key": "d9fd2487100f439639fb41bfa14a4816",
+        "cached_dttm": null,
+        "cache_timeout": 0,
+        "applied_template_filters": [],
+        "annotation_data": {},
+        "error": null,
+        "is_cached": null,
+        "query": "SELECT SUM(post_count) AS posts \nFROM dm.user_post_stats \nWHERE user_id IN (10) \n LIMIT 1000;\n\n",
+        "status": "success",
+        "stacktrace": null,
+        "rowcount": 1,
+        "sql_rowcount": 1,
+        "from_dttm": null,
+        "to_dttm": null,
+        "label_map": {
+          "posts": [
+            "posts"
+          ],
+          "Посты": [
+            "posts"
+          ]
+        },
+        "colnames": [
+          "posts"
+        ],
+        "indexnames": [
+          0
+        ],
+        "coltypes": [
+          0
+        ],
+        "data": [
+          {
+            "posts": 10
+          }
+        ],
+        "result_format": "json",
+        "applied_filters": [
+          {
+            "column": "user_id"
+          }
+        ],
+        "rejected_filters": []
+      }
+    ]
+  },
+  {
+    "status": 200,
+    "result": [
+      {
+        "cache_key": "168d9896c80d087208644ee078cc79ea",
+        "cached_dttm": null,
+        "cache_timeout": 0,
+        "applied_template_filters": [],
+        "annotation_data": {},
+        "error": null,
+        "is_cached": null,
+        "query": "SELECT SUM(total_words) / NULLIF(SUM(post_count), 0) AS avg_words_per_post \nFROM dm.user_post_stats \nWHERE user_id IN (10) \n LIMIT 1000;\n\n",
+        "status": "success",
+        "stacktrace": null,
+        "rowcount": 1,
+        "sql_rowcount": 1,
+        "from_dttm": null,
+        "to_dttm": null,
+        "label_map": {
+          "avg_words_per_post": [
+            "avg_words_per_post"
+          ],
+          "Средняя длина поста": [
+            "avg_words_per_post"
+          ]
+        },
+        "colnames": [
+          "avg_words_per_post"
+        ],
+        "indexnames": [
+          0
+        ],
+        "coltypes": [
+          0
+        ],
+        "data": [
+          {
+            "avg_words_per_post": 21.7
+          }
+        ],
+        "result_format": "json",
+        "applied_filters": [
+          {
+            "column": "user_id"
+          }
+        ],
+        "rejected_filters": []
+      }
+    ]
+  },
+  {
+    "status": 200,
+    "result": [
+      {
+        "cache_key": "ab36a4843514d4404c9260d98aed0529",
+        "cached_dttm": null,
+        "cache_timeout": 0,
+        "applied_template_filters": [],
+        "annotation_data": {},
+        "error": null,
+        "is_cached": null,
+        "query": "SELECT user_id AS user_id, SUM(post_count) AS posts \nFROM dm.user_post_stats \nWHERE user_id IN (10) GROUP BY user_id ORDER BY posts DESC \n LIMIT 1000;\n\n",
+        "status": "success",
+        "stacktrace": null,
+        "rowcount": 1,
+        "sql_rowcount": 1,
+        "from_dttm": null,
+        "to_dttm": null,
+        "label_map": {
+          "user_id": [
+            "user_id"
+          ],
+          "posts": [
+            "posts"
+          ],
+          "Посты": [
+            "posts"
+          ]
+        },
+        "colnames": [
+          "user_id",
+          "posts"
+        ],
+        "indexnames": [
+          0
+        ],
+        "coltypes": [
+          0,
+          0
+        ],
+        "data": [
+          {
+            "user_id": 10,
+            "posts": 10.0
+          }
+        ],
+        "result_format": "json",
+        "applied_filters": [
+          {
+            "column": "user_id"
+          }
+        ],
+        "rejected_filters": []
+      }
+    ]
+  },
+  {
+    "status": 200,
+    "result": [
+      {
+        "cache_key": "7ef52fa9d95573b3ce1f5d09e3c1cbbf",
+        "cached_dttm": null,
+        "cache_timeout": 0,
+        "applied_template_filters": [],
+        "annotation_data": {},
+        "error": null,
+        "is_cached": null,
+        "query": "SELECT user_id AS user_id, SUM(total_words) / NULLIF(SUM(post_count), 0) AS avg_words_per_post \nFROM dm.user_post_stats \nWHERE user_id IN (10) GROUP BY user_id ORDER BY avg_words_per_post DESC \n LIMIT 1000;\n\n",
+        "status": "success",
+        "stacktrace": null,
+        "rowcount": 1,
+        "sql_rowcount": 1,
+        "from_dttm": null,
+        "to_dttm": null,
+        "label_map": {
+          "user_id": [
+            "user_id"
+          ],
+          "avg_words_per_post": [
+            "avg_words_per_post"
+          ],
+          "Средняя длина поста": [
+            "avg_words_per_post"
+          ]
+        },
+        "colnames": [
+          "user_id",
+          "avg_words_per_post"
+        ],
+        "indexnames": [
+          0
+        ],
+        "coltypes": [
+          0,
+          0
+        ],
+        "data": [
+          {
+            "user_id": 10,
+            "avg_words_per_post": 21.7
+          }
+        ],
+        "result_format": "json",
+        "applied_filters": [
+          {
+            "column": "user_id"
+          }
+        ],
+        "rejected_filters": []
+      }
+    ]
+  },
+  {
+    "status": 200,
+    "result": [
+      {
+        "cache_key": "e0dab8bb70b8793b667b975993c12918",
+        "cached_dttm": null,
+        "cache_timeout": 0,
+        "applied_template_filters": [],
+        "annotation_data": {},
+        "error": null,
+        "is_cached": null,
+        "query": "SELECT user_id AS user_id, post_count AS post_count, total_words AS total_words, total_title_chars AS total_title_chars, latest_batch_id AS latest_batch_id \nFROM dm.user_post_stats \nWHERE user_id IN (10) ORDER BY post_count DESC \n LIMIT 1000;\n\n",
+        "status": "success",
+        "stacktrace": null,
+        "rowcount": 1,
+        "sql_rowcount": 1,
+        "from_dttm": null,
+        "to_dttm": null,
+        "label_map": {
+          "user_id": [
+            "user_id"
+          ],
+          "post_count": [
+            "post_count"
+          ],
+          "total_words": [
+            "total_words"
+          ],
+          "total_title_chars": [
+            "total_title_chars"
+          ],
+          "latest_batch_id": [
+            "latest_batch_id"
+          ]
+        },
+        "colnames": [
+          "user_id",
+          "post_count",
+          "total_words",
+          "total_title_chars",
+          "latest_batch_id"
+        ],
+        "indexnames": [
+          0
+        ],
+        "coltypes": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "data": [
+          {
+            "user_id": 10,
+            "post_count": 10,
+            "total_words": 217,
+            "total_title_chars": 338,
+            "latest_batch_id": "batch_002"
+          }
+        ],
+        "result_format": "json",
+        "applied_filters": [
+          {
+            "column": "user_id"
+          }
+        ],
+        "rejected_filters": []
+      }
+    ]
+  }
+]

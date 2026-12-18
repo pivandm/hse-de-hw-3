@@ -1,0 +1,44 @@
+Pager usage is off.
+DROP TABLE
+SELECT 10000
+ benchmark_rows
+----------------
+          10000
+(1 row)
+
+До: разворачивание текста в строки
+                                                               QUERY PLAN
+-----------------------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=799174.91..799203.95 rows=2904 width=16) (actual time=131.274..132.313 rows=10000 loops=1)
+   Group Key: benchmark_posts.post_id, benchmark_posts.copy_id
+   Batches: 1  Memory Usage: 1425kB
+   Buffers: local hit=257
+   ->  Nested Loop  (cost=0.00..581367.41 rows=29041000 width=8) (actual time=45.963..117.206 rows=237300 loops=1)
+         Buffers: local hit=257
+         ->  Seq Scan on benchmark_posts  (cost=0.00..547.41 rows=29041 width=40) (actual time=0.004..0.647 rows=10000 loops=1)
+               Buffers: local hit=257
+         ->  Function Scan on regexp_split_to_table  (cost=0.00..10.00 rows=1000 width=0) (actual time=0.010..0.010 rows=24 loops=10000)
+ Planning:
+   Buffers: shared hit=5
+ Planning Time: 0.045 ms
+ JIT:
+   Functions: 8
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+   Timing: Generation 0.226 ms, Inlining 21.675 ms, Optimization 12.657 ms, Emission 11.584 ms, Total 46.143 ms
+ Execution Time: 141.435 ms
+(17 rows)
+
+После: подсчёт элементов массива без разворачивания
+                                                     QUERY PLAN
+---------------------------------------------------------------------------------------------------------------------
+ Seq Scan on benchmark_posts  (cost=0.00..765.22 rows=29041 width=12) (actual time=0.015..50.692 rows=10000 loops=1)
+   Buffers: local hit=257
+ Planning Time: 0.027 ms
+ Execution Time: 50.929 ms
+(4 rows)
+
+Различия между вариантами; ожидается 0
+ different_rows
+----------------
+              0
+(1 row)

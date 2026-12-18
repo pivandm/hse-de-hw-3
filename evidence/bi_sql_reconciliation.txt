@@ -1,0 +1,11 @@
+BI: dm.user_post_stats, фильтр user_id = 1
+ posts | words | avg_words
+-------+-------+-----------
+    10 |   257 |     25.70
+(1 row)
+
+Независимая проверка по dm.post_details
+ posts | words | avg_words
+-------+-------+-----------
+    10 |   257 |     25.70
+(1 row)

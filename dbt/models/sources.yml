@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: stg
+    schema: stg
+    tables:
+      - name: batches
+      - name: post_snapshots
